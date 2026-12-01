@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fbf6ee;
+  --color-paper: #fffdf9;
+  --color-sand: #f3e8d8;
+  --color-line: #e8dac6;
+  --color-ink: #2b1420;
+  --color-muted: #6e5862;
+  --color-maroon: #7a1f3d;
+  --color-maroon-dark: #5c142d;
+  --color-plum: #35101f;
+  --color-sindoor: #b93c26;
+  --color-marigold: #eca43b;
+  --color-peacock: #0f5e63;
+  --shadow-lift: 0 1px 2px rgb(53 16 31 / 0.06), 0 18px 40px -18px rgb(53 16 31 / 0.28);
+}
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+  --font-deva: var(--font-devanagari), ui-serif, serif;
+}
+
+@layer base {
+  html { color-scheme: light; scroll-behavior: smooth; }
+  body { @apply bg-ivory font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-sindoor); outline-offset: 2px; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-maroon text-paper hover:bg-maroon-dark; }
+  .btn-secondary { @apply border border-ink/20 bg-paper text-ink hover:border-maroon hover:text-maroon; }
+  .btn-light { @apply bg-marigold text-plum hover:bg-[#f5b857]; }
+  .btn-quiet { @apply text-maroon underline-offset-4 hover:underline; }
+  .card { @apply rounded-3xl border border-line bg-paper p-6 sm:p-8; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-sindoor; }
+  .field-label { @apply mb-1.5 block text-sm font-medium; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted/60 focus:border-maroon focus:outline-2 focus:outline-maroon/20;
+  }
+  .input[aria-invalid="true"] { @apply border-sindoor; }
+  .chip { @apply inline-flex items-center rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-muted; }
+}
+
+/* ---------- Printing a biodata ---------- */
+@page { margin: 10mm; }
+
+@media print {
+  html, body { background: #fff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .print-bare { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .sheet { font-size: 11px !important; box-shadow: none !important; }
+  .sheet-block { break-inside: avoid; }
+}
