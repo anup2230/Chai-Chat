@@ -44,3 +44,12 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# locally generated demo biodatas (personal details)
+/.demo-output/
+/test-results-live/
+
+# cloudflare build output and local secrets
+/.open-next/
+/.wrangler/
+.dev.vars*

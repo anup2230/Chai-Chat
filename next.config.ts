@@ -5,14 +5,14 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Keeps a pre-launch deployment out of search results. Set at build time.
+  ...(process.env.NOINDEX === "true" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  experimental: {
-    // Photos are downscaled in the browser; this leaves room for multipart overhead.
-    serverActions: { bodySizeLimit: "2mb" },
-  },
+  // `next dev` only: extra hostnames (comma separated) allowed to load it, such as a private tunnel.
+  allowedDevOrigins: process.env.DEV_ORIGINS?.split(",").filter(Boolean),
   turbopack: {
     rules: {
       "*.css": {
@@ -22,17 +22,7 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [
-      { source: "/:path*", headers: securityHeaders },
-      {
-        // Share links are secrets: never leak them through referrers or caches.
-        source: "/b/:token",
-        headers: [
-          { key: "Referrer-Policy", value: "no-referrer" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-        ],
-      },
-    ];
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
 

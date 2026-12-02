@@ -1,126 +1,125 @@
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
-import { BiodataSheet } from "@/components/biodata/sheet";
+import { BiodataPreview } from "@/components/biodata-preview";
 import { EventCard } from "@/components/events/event-card";
 import { LumaCheckout } from "@/components/events/luma-checkout";
-import { Divider, Mandala } from "@/components/motifs";
+import { SeriesGrid } from "@/components/events/series-grid";
+import { FaqList } from "@/components/faq-list";
 import { Page } from "@/components/page";
-import { ACCENTS, TEMPLATES, type AccentKey, type TemplateKey } from "@/lib/biodata/options";
-import { SAMPLE_BIODATA } from "@/lib/biodata/sample";
+import { membershipUrl, Plans } from "@/components/plans";
 import { getEvents } from "@/lib/events";
+import { FAQ } from "@/lib/faq";
+import { site } from "@/lib/site";
 
 const STEPS = [
-  ["Sign in with Google", "One tap with your Gmail account. There is no new password to remember."],
-  ["Answer a few questions", "Six short steps cover you, your faith, your work and your family. Save and return any time."],
-  ["Choose a design and share", "Download a print-ready PDF, or send a private link you can switch off whenever you like."],
+  { title: "Fill out your details", body: "A few minutes of easy questions. A parent can help, or do it for you with your OK.", photo: "/photos/chai-glass.jpg" },
+  { title: "We create your biodata", body: "It arrives as a Google Doc with your story written up and your details laid out.", photo: "/photos/marigold.jpg" },
+  { title: "Get invited to events", body: "Say yes, show up and meet people who came for the same reason you did.", photo: "/photos/lights.jpg" },
 ];
 
-const PRIVACY = [
-  ["Private by default", "Nobody else can see your biodata until you create a share link."],
-  ["Contact details stay back", "Shared links leave out your phone and email unless you choose to show them."],
-  ["You can switch it off", "Turn off a link and it stops working. A new link gets a new address."],
-  ["Delete everything", "Remove your account, biodata and photo yourself, from your dashboard."],
+const CHAT = [
+  { from: "You", text: "Made my biodata. Here's the link 👀", mine: true },
+  { from: "Mum", text: "Opening it now!", mine: false },
+  { from: "Dad", text: "Forwarding to your mausi.", mine: false },
+  { from: "You", text: "…that was fast.", mine: true },
 ];
 
-const FAQ = [
-  ["Can a parent create a biodata for their son or daughter?", "Yes. Choose who you are creating it for in the first step, and add yourself as the contact person. Please do it with their knowledge and consent."],
-  ["Do I have to share my community, gotra or horoscope?", "No. Those are optional, and anything left blank is simply left off the page."],
-  ["Who can use this?", "Adults aged 18 and over. It is designed for Hindu and Indian singles and their families."],
-  ["Is there a public directory of members?", "No. Your biodata is not listed or searchable here. You decide who receives it."],
-  ["How do event registrations work?", "Events are hosted on Luma. Registering opens Luma’s checkout, and the host sends confirmations from there."],
-];
-
-const SHOWCASE: [TemplateKey, AccentKey][] = [
-  ["heritage", "maroon"],
-  ["modern", "peacock"],
-  ["minimal", "indigo"],
-];
-
-export default async function Home({ searchParams }: PageProps<"/">) {
+export default async function Home() {
   await connection();
-  const [{ status, events }, params] = await Promise.all([getEvents("upcoming"), searchParams]);
+  const { status, events } = await getEvents("upcoming");
   const upcoming = events.slice(0, 3);
 
   return (
     <Page>
-      {params.deleted && (
-        <p role="status" className="bg-peacock px-5 py-3 text-center text-sm font-medium text-paper">
-          Your account and biodata were deleted.
-        </p>
-      )}
-
-      <section className="relative overflow-hidden bg-plum text-paper">
-        <Mandala className="pointer-events-none absolute -right-40 -top-40 w-[46rem] text-marigold/20" />
-        <div className="shell relative grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
-          <div>
-            <p className="font-deva text-lg text-marigold" lang="sa">॥ शुभ आरम्भ ॥</p>
-            <h1 className="mt-4 text-5xl font-semibold leading-[1.05] sm:text-6xl">
-              A biodata that sounds like <em className="text-marigold">you</em>.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-paper/80">
-              Build an elegant marriage biodata in minutes, keep it private until you choose to share it, and meet other
-              Hindu and Indian singles at hosted events.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/biodata/edit" className="btn btn-light">Create your biodata</Link>
-              <Link href="/events" className="btn border border-paper/35 text-paper hover:border-marigold hover:text-marigold">
-                Browse events
-              </Link>
-            </div>
+      <section className="shell grid items-center gap-10 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
+        <div>
+          <p className="eyebrow">For Hindu and Indian singles in their 20s to 40s</p>
+          <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl">
+            Fill out your details, <span className="text-rani">we&rsquo;ll create your biodata,</span> and invite you to
+            events.
+          </h1>
+          <p className="mt-6 max-w-lg text-lg text-muted">
+            Less swiping, more chai. A biodata you&rsquo;ll actually want to send home, and real rooms to meet people in.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/create" className="btn btn-primary">Create my biodata</Link>
+            <Link href="/events" className="btn btn-secondary">See events</Link>
           </div>
-
-          <figure className="mx-auto w-full max-w-sm">
-            <div
-              className="relative max-h-[34rem] rotate-2 overflow-hidden rounded-lg [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
-              aria-hidden="true"
-            >
-              <div className="[&_.sheet]:text-[11.5px]">
-                <BiodataSheet data={SAMPLE_BIODATA} template="heritage" accent="maroon" />
-              </div>
-            </div>
-            <figcaption className="mt-3 text-center text-xs text-paper/60">Sample biodata with invented details</figcaption>
-          </figure>
+          <p className="mt-4 text-sm font-medium text-muted">Your biodata is free. No password needed.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[2.5rem] shadow-lift">
+            <Image src="/photos/two-cups.jpg" alt="Two people holding cups of coffee across a table" fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
+          </div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-lift">
+            <Image src="/photos/chai.jpg" alt="Two cups of chai" fill loading="eager" sizes="(min-width: 1024px) 250px, 50vw" className="object-cover" />
+          </div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-lift">
+            <Image src="/photos/diya.jpg" alt="A lit diya" fill loading="eager" sizes="(min-width: 1024px) 250px, 50vw" className="object-cover" />
+          </div>
         </div>
       </section>
 
-      <section id="how" className="shell scroll-mt-6 py-20">
-        <p className="eyebrow">How it works</p>
-        <h2 className="mt-3 text-4xl font-semibold">From blank page to ready to send</h2>
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
-          {STEPS.map(([title, body], i) => (
-            <li key={title} className="card">
-              <span className="font-display text-5xl text-marigold" aria-hidden="true">{i + 1}</span>
-              <h3 className="mt-4 text-xl font-semibold">{title}</h3>
-              <p className="mt-2 text-muted">{body}</p>
-            </li>
-          ))}
-        </ol>
+      <section id="how" className="scroll-mt-4 bg-paper py-20">
+        <div className="shell">
+          <p className="eyebrow">How it works</p>
+          <h2 className="title mt-3">You do one thing. Then you show up.</h2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="overflow-hidden rounded-[2rem] bg-cream">
+                <div className="relative aspect-[4/3]">
+                  <Image src={step.photo} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
+                  <span className="absolute bottom-3 left-3 grid size-12 place-items-center rounded-full bg-marigold font-display text-xl font-extrabold text-night" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-extrabold">{step.title}</h3>
+                  <p className="mt-2 text-muted">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section className="border-y border-line bg-sand/60 py-20">
-        <div className="shell">
-          <div className="text-center">
-            <p className="eyebrow">Three designs</p>
-            <h2 className="mt-3 text-4xl font-semibold">Rooted, modern or quietly simple</h2>
-            <Divider className="mx-auto mt-5 w-40 text-marigold" />
+      <section className="shell grid items-center gap-12 py-20 lg:grid-cols-2">
+        <div>
+          <p className="eyebrow">Your biodata</p>
+          <h2 className="title mt-3">Biodata, but make it you.</h2>
+          <p className="mt-5 text-lg text-muted">
+            Tell us about your ideal Sunday and who you&rsquo;re looking for. AI turns it into a warm, readable
+            introduction. Your education, family and roots appear exactly as you typed them.
+          </p>
+          <Link href="/create" className="btn btn-primary mt-8">Create my biodata</Link>
+        </div>
+        <BiodataPreview />
+      </section>
+
+      <section className="bg-night py-20 text-white">
+        <div className="shell grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow !text-marigold">Share it</p>
+            <h2 className="title mt-3">Ready for the family group chat.</h2>
+            <p className="mt-5 text-lg text-white/75">
+              One link your parents, aunties and cousins can open on any phone. Your contact details stay off it unless
+              you choose to print them.
+            </p>
           </div>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {SHOWCASE.map(([template, accent]) => (
-              <figure key={template}>
-                <div className="h-[26rem] overflow-hidden rounded-2xl border border-line bg-white shadow-lift" aria-hidden="true">
-                  <div className="[&_.sheet]:text-[9.5px] [&_.sheet]:shadow-none">
-                    <BiodataSheet data={SAMPLE_BIODATA} template={template} accent={accent} />
-                  </div>
-                </div>
-                <figcaption className="mt-4 text-center">
-                  <span className="font-display text-xl font-semibold">{TEMPLATES[template].label}</span>
-                  <span className="block text-sm text-muted">
-                    {TEMPLATES[template].note} · shown in {ACCENTS[accent].label.toLowerCase()}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <figure className="mx-auto w-full max-w-sm">
+            <ul className="space-y-3">
+              {CHAT.map((message) => (
+                <li key={message.text} className={`flex ${message.mine ? "justify-end" : ""}`}>
+                  <p className={`max-w-[80%] rounded-3xl px-5 py-3 ${message.mine ? "rounded-br-md bg-rani" : "rounded-bl-md bg-white text-ink"}`}>
+                    <span className={`block text-xs font-bold ${message.mine ? "text-white/70" : "text-rani"}`}>{message.from}</span>
+                    {message.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <figcaption className="mt-4 text-center text-xs text-white/50">An imagined chat</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -128,52 +127,44 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">Events</p>
-            <h2 className="mt-3 text-4xl font-semibold">Coming up</h2>
+            <h2 className="title mt-3">Meet in real life.</h2>
           </div>
-          <Link href="/events" className="btn btn-secondary">All events</Link>
+          <Link href="/events" className="btn btn-secondary btn-small">All events</Link>
         </div>
-        {status === "sample" && <p className="mt-3 text-sm text-muted">Showing sample events until Luma is connected.</p>}
-        {upcoming.length > 0 ? (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {upcoming.map((event) => (
-              <EventCard key={event.id} event={event} sample={status === "sample"} />
-            ))}
-          </div>
-        ) : (
-          <p className="card mt-8 text-center text-muted">New dates will appear here soon.</p>
-        )}
-      </section>
-
-      <section className="bg-plum py-20 text-paper">
-        <div className="shell">
-          <p className="eyebrow !text-marigold">Privacy</p>
-          <h2 className="mt-3 max-w-xl text-4xl font-semibold">Your story is yours to share</h2>
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-paper/15 sm:grid-cols-2 lg:grid-cols-4">
-            {PRIVACY.map(([title, body]) => (
-              <li key={title} className="bg-plum p-6">
-                <h3 className="text-xl font-semibold text-marigold">{title}</h3>
-                <p className="mt-2 text-sm text-paper/75">{body}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-8">
+          {upcoming.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {upcoming.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+          ) : (
+            <SeriesGrid />
+          )}
         </div>
       </section>
 
-      <section className="shell grid gap-10 py-20 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="shell pb-20">
+        <p className="eyebrow">Membership</p>
+        <h2 className="title mt-3">Start free.</h2>
+        <div className="mt-8"><Plans membershipUrl={membershipUrl()} /></div>
+      </section>
+
+      <section className="shell grid gap-10 pb-20 lg:grid-cols-[0.7fr_1.3fr]">
         <div>
           <p className="eyebrow">Questions</p>
-          <h2 className="mt-3 text-4xl font-semibold">Good to know</h2>
+          <h2 className="title mt-3">Good to know</h2>
+          <Link href="/faq" className="mt-4 inline-block font-bold text-rani underline-offset-4 hover:underline">All questions</Link>
         </div>
-        <div className="divide-y divide-line border-y border-line">
-          {FAQ.map(([question, answer]) => (
-            <details key={question} className="group py-4">
-              <summary className="flex cursor-pointer list-none justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {question}
-                <span className="text-sindoor transition group-open:rotate-45" aria-hidden="true">+</span>
-              </summary>
-              <p className="mt-2 text-muted">{answer}</p>
-            </details>
-          ))}
+        <FaqList items={FAQ.slice(0, 5)} />
+      </section>
+
+      <section className="relative isolate overflow-hidden bg-night py-24 text-center text-white">
+        <Image src="/photos/lights.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
+        <div className="shell">
+          <h2 className="title">Your next chai could be the one.</h2>
+          <p className="mt-4 text-lg text-white/80">{site.tagline}</p>
+          <Link href="/create" className="btn btn-marigold mt-8">Create my biodata</Link>
         </div>
       </section>
       {status === "live" && <LumaCheckout />}

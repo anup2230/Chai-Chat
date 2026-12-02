@@ -1,8 +1,14 @@
 export const site = {
-  name: "Saath",
-  /** Devanagari wordmark shown beside the name. */
-  nameNative: "साथ",
-  tagline: "Biodata and gatherings for Hindu and Indian singles",
+  name: "ChaiChat",
+  tagline: "Fill out your details, we'll create your biodata, and invite you to events.",
   description:
-    "Create an elegant marriage biodata in minutes, keep it private until you choose to share it, and meet people at hosted events.",
+    "For Hindu and Indian singles. Fill out your details, we'll create your biodata, and invite you to events.",
+  /** The Luma calendar shown on the events page. */
+  lumaCalendarId: "cal-rB7kpEtCBIuoU1H",
+  membership: {
+    /** One-time initiation fee in US dollars. Set the same amount on the Luma membership tier. */
+    price: 29,
+    /** The fee is refunded if no event invite is sent within this many days. */
+    refundDays: 90,
+  },
 };

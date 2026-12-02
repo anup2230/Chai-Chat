@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getEvents } from "@/lib/events";
-import { formatEventTime, toPublicEvent } from "@/lib/events/luma";
+import { ageRange, formatEventTime, toPublicEvent } from "@/lib/events/luma";
 
 // Shape follows GET /v1/calendars/events/list: entries are flat, not nested under "event".
 const entry = (overrides: Record<string, unknown> = {}) => ({
@@ -52,6 +52,19 @@ describe("toPublicEvent", () => {
     expect(toPublicEvent(entry({ display_price: { amount: 500, currency: "jpy" } }))?.price).toBe("¥500");
   });
 
+  it("reads city, ages and members-only without exposing other tags", () => {
+    const event = toPublicEvent(entry({ tags: [{ name: "Ages 26-34" }, { name: "Members" }, { name: "internal: vip" }] }));
+    expect(event).toMatchObject({ city: "Dallas", ages: "Ages 26–34", membersOnly: true });
+    expect(JSON.stringify(event)).not.toContain("internal");
+    expect(toPublicEvent(entry())).toMatchObject({ ages: null, membersOnly: false });
+  });
+
+  it("finds age ranges written in common ways", () => {
+    expect(ageRange("Chai night (Ages 25 to 35)")).toBe("Ages 25–35");
+    expect(ageRange("Mixer, ages: 40+")).toBe("Ages 40+");
+    expect(ageRange("Stage 12-15 show")).toBeNull();
+  });
+
   it("drops malformed entries and unsafe links", () => {
     expect(toPublicEvent({})).toBeNull();
     expect(toPublicEvent(entry({ url: "javascript:alert(1)" }))).toBeNull();
@@ -100,9 +113,11 @@ describe("getEvents", () => {
     expect(await getEvents()).toEqual({ status: "error", events: [] });
   });
 
-  it("never serves sample events in production", async () => {
+  it("lists nothing, and calls nothing, without a key", async () => {
     vi.stubEnv("LUMA_API_KEY", "");
-    vi.stubEnv("NODE_ENV", "production");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
     expect(await getEvents()).toEqual({ status: "unconfigured", events: [] });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

@@ -1,25 +1,23 @@
 import "server-only";
+import { site } from "@/lib/site";
 import { listResponseSchema, toPublicEvent, type PublicEvent } from "./luma";
-import { sampleEvents } from "./sample";
 
 const ENDPOINT = "https://public-api.luma.com/v1/calendars/events/list";
 const REVALIDATE_SECONDS = 300;
 const MAX_PAGES = 4;
 
 export type EventsResult = {
-  /** `sample` appears only outside production when no API key is set. */
-  status: "live" | "sample" | "unconfigured" | "error";
+  /** `unconfigured` means no API key is set. */
+  status: "live" | "unconfigured" | "error";
   events: PublicEvent[];
 };
 
-export const calendarUrl = process.env.LUMA_CALENDAR_URL || null;
+export const calendarUrl =
+  process.env.LUMA_CALENDAR_URL || `https://luma.com/calendar/${site.lumaCalendarId}`;
 
 export async function getEvents(when: "upcoming" | "past" = "upcoming"): Promise<EventsResult> {
   const apiKey = process.env.LUMA_API_KEY;
-  if (!apiKey) {
-    if (process.env.NODE_ENV === "production") return { status: "unconfigured", events: [] };
-    return { status: "sample", events: when === "upcoming" ? sampleEvents() : [] };
-  }
+  if (!apiKey) return { status: "unconfigured", events: [] };
 
   // Rounded to the cache window so identical requests share one cached response.
   const windowMs = REVALIDATE_SECONDS * 1000;

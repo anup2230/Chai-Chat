@@ -5,7 +5,7 @@ export function Page({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main className="print-bare flex-1">{children}</main>
+      <main className="flex-1">{children}</main>
       <SiteFooter />
     </>
   );

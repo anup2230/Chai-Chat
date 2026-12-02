@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The Worker name sets the public address; changing it publishes a second site.
+  "name": "biodate",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "biodate" }],
+  // Resizes the site's photos (free up to Cloudflare Images' monthly allowance).
+  "images": { "binding": "IMAGES" },
+  // Settings added in the Cloudflare dashboard survive a deploy.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

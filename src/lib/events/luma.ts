@@ -15,6 +15,10 @@ export type PublicEvent = {
   requiresApproval: boolean;
   spotsRemaining: number | null;
   registrationOpen: boolean;
+  city: string | null;
+  /** Shown as "Ages 26–34", read from the event's Luma tags or its name. */
+  ages: string | null;
+  membersOnly: boolean;
 };
 
 const nullableString = z.string().nullish();
@@ -44,6 +48,7 @@ const entrySchema = z.object({
   require_approval: z.boolean().nullish(),
   spots_remaining: z.number().nullish(),
   registration_open: z.boolean().nullish(),
+  tags: z.array(z.object({ name: z.string() })).nullish(),
 });
 
 export const listResponseSchema = z.object({
@@ -78,6 +83,17 @@ function formatPrice(price: z.infer<typeof entrySchema>["display_price"]): strin
   } catch {
     return null;
   }
+}
+
+/** Finds an age range such as "Ages 26-34" or "Ages 40+" in any of the texts. */
+export function ageRange(...texts: string[]): string | null {
+  for (const text of texts) {
+    const range = /\bages?\b[^\d]{0,12}(\d{2})\s*(?:-|–|—|to)\s*(\d{2})/i.exec(text);
+    if (range) return `Ages ${range[1]}–${range[2]}`;
+    const open = /\bages?\b[^\d]{0,12}(\d{2})\s*\+/i.exec(text);
+    if (open) return `Ages ${open[1]}+`;
+  }
+  return null;
 }
 
 /** Returns null for anything that is malformed or not publicly visible. */
@@ -119,6 +135,10 @@ export function toPublicEvent(entry: unknown): PublicEvent | null {
     requiresApproval: e.require_approval ?? false,
     spotsRemaining: e.spots_remaining ?? null,
     registrationOpen: e.registration_open ?? true,
+    city: format === "in-person" ? geo?.city || geo?.city_state?.split(",")[0].trim() || null : null,
+    // Calendar tags are internal: only these two facts are taken from them.
+    ages: ageRange(...(e.tags ?? []).map((t) => t.name), e.name),
+    membersOnly: (e.tags ?? []).some((t) => /^members?([ -]only)?$/i.test(t.name.trim())),
   };
 }
 
