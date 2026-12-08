@@ -22,7 +22,7 @@ export const SERIES: readonly Series[] = [
     monthly: true,
   },
   {
-    name: "Soul Sangum",
+    name: "Soul Sangam",
     price: 25,
     schedule: "Four times a year: March, June, September and December",
     ages: null,
@@ -86,7 +86,7 @@ export function formatDay(date: Date): string {
   }).format(date);
 }
 
-/** "Mix & Mingle $10, Soul Sangum $25 and Garland Gala $100" */
+/** "Mix & Mingle $10, Soul Sangam $25 and Garland Gala $100" */
 export function priceList(): string {
   const items = SERIES.map((s) => `${s.name} $${s.price}`);
   return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
