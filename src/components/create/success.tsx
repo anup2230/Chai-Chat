@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CreateResult } from "@/lib/biodata/create";
+import { Rings } from "../motifs";
 
 export function Success({ result, firstName, onAgain }: { result: CreateResult; firstName: string; onAgain: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -23,12 +24,12 @@ export function Success({ result, firstName, onAgain }: { result: CreateResult; 
 
   return (
     <div className="card text-center">
-      <p className="text-5xl" aria-hidden="true">🎉</p>
+      <Rings className="mx-auto h-8 w-12" />
       <h1 ref={heading} tabIndex={-1} className="title mt-4 outline-none">You&rsquo;re in, {firstName}.</h1>
 
       {result.demo ? (
         <>
-          <p role="note" className="mx-auto mt-5 max-w-md rounded-2xl bg-marigold/25 p-4 text-sm">
+          <p role="note" className="mx-auto mt-5 max-w-md rounded-xl bg-marigold/25 p-4 text-sm">
             <strong>Demo mode.</strong> No AI, Google Doc, email or invite was used. The file below arranges your own
             answers so you can check the layout.
           </p>
@@ -38,7 +39,7 @@ export function Success({ result, firstName, onAgain }: { result: CreateResult; 
         <>
           <p className="mt-4 text-lg text-muted">Your biodata is ready. Read it through, then send it home.</p>
           <a href={result.url} target="_blank" rel="noreferrer" className="btn btn-primary mt-6">Open my biodata</a>
-          <p className="mt-4 break-all rounded-2xl bg-cream px-4 py-3 text-sm">{result.url}</p>
+          <p className="mt-4 break-all rounded-xl bg-cream px-4 py-3 text-sm">{result.url}</p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button type="button" onClick={copy} className="btn btn-secondary btn-small">Copy link</button>
             <a
@@ -68,7 +69,6 @@ export function Success({ result, firstName, onAgain }: { result: CreateResult; 
 
       <div className="mt-8 flex flex-wrap justify-center gap-3 border-t border-line pt-6">
         <Link href="/events" className="btn btn-secondary btn-small">See events</Link>
-        <Link href="/membership" className="btn btn-marigold btn-small">Become a member</Link>
         <button type="button" onClick={onAgain} className="cursor-pointer text-sm font-bold text-rani">Make another</button>
       </div>
     </div>

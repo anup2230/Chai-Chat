@@ -26,7 +26,7 @@ export default async function CreatePage() {
         ) : (
           <>
             {mode === "demo" && (
-              <p role="note" className="mb-5 rounded-2xl bg-marigold/25 p-4 text-sm">
+              <p role="note" className="mb-5 rounded-xl bg-marigold/25 p-4 text-sm">
                 <strong>Demo mode</strong> (local only). Nothing is sent anywhere. Missing: {missingSettings().join(", ")}.
               </p>
             )}

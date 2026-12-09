@@ -27,6 +27,6 @@ describe("listingFor", () => {
 
 describe("priceList", () => {
   it("lists every series", () => {
-    expect(priceList()).toBe("Mix & Mingle $10, Soul Sangam $25 and Garland Gala $100");
+    expect(priceList()).toBe("Mix & Mingle $10 and Soul Sangam $25");
   });
 });

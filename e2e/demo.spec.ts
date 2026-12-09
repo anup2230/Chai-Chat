@@ -4,13 +4,13 @@ import { completeForm, shot, watchErrors } from "./helpers";
 test("pages render on desktop and phone without errors", async ({ page }) => {
   const errors = watchErrors(page);
   await page.route("https://luma.com/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "stub" }));
-  for (const [path, name] of [["/", "home"], ["/events", "events"], ["/membership", "membership"], ["/faq", "faq"], ["/privacy", "privacy"], ["/terms", "terms"], ["/create", "create"]]) {
+  for (const [path, name] of [["/", "home"], ["/events", "events"], ["/faq", "faq"], ["/privacy", "privacy"], ["/terms", "terms"], ["/create", "create"]]) {
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await shot(page, name);
   }
   await page.setViewportSize({ width: 360, height: 800 });
-  for (const [path, name] of [["/", "home-phone"], ["/events", "events-phone"], ["/membership", "membership-phone"], ["/create", "create-phone"]]) {
+  for (const [path, name] of [["/", "home-phone"], ["/events", "events-phone"], ["/create", "create-phone"]]) {
     await page.goto(path, { waitUntil: "networkidle" });
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
     await shot(page, name);

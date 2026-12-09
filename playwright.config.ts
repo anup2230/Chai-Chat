@@ -15,7 +15,7 @@ mkdirSync(logs, { recursive: true });
 const blank = Object.fromEntries(
   [
     "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN",
-    "GOOGLE_DRIVE_FOLDER_ID", "LUMA_API_KEY", "LUMA_CALENDAR_URL", "LUMA_MEMBERSHIP_URL",
+    "GOOGLE_DRIVE_FOLDER_ID", "LUMA_API_KEY", "LUMA_CALENDAR_URL",
     "TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY",
   ].map((name) => [name, ""]),
 );
@@ -49,7 +49,6 @@ export default defineConfig({
       GOOGLE_CLIENT_SECRET: "fake",
       GOOGLE_REFRESH_TOKEN: "fake",
       LUMA_API_KEY: "fake",
-      LUMA_MEMBERSHIP_URL: "https://luma.com/fake-membership",
       // Cloudflare's published always-pass test keys.
       TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
       TURNSTILE_SECRET_KEY: "1x0000000000000000000000000000000AA",

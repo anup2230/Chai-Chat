@@ -1,49 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #fff6ee;
-  --color-paper: #ffffff;
-  --color-blush: #ffe1ec;
-  --color-line: #f1dcd5;
-  --color-ink: #26101b;
-  --color-muted: #6b5560;
-  --color-rani: #d4145a;
-  --color-rani-dark: #aa0d46;
-  --color-marigold: #ffb412;
-  --color-night: #2b0a1d;
-  --color-peacock: #00706b;
-  --shadow-lift: 0 2px 4px rgb(43 10 29 / 0.06), 0 22px 44px -20px rgb(43 10 29 / 0.35);
+  --color-cream: #f7f2eb;
+  --color-paper: #fffdf9;
+  --color-blush: #efe5d9;
+  --color-line: #e3d8ca;
+  --color-ink: #1f1a17;
+  --color-muted: #6e645b;
+  --color-rani: #a4471f;
+  --color-rani-dark: #7f3416;
+  --color-marigold: #d9a441;
+  --color-night: #221812;
+  --color-peacock: #2f5d50;
+  --shadow-lift: 0 1px 2px rgb(34 24 18 / 0.04), 0 16px 40px -24px rgb(34 24 18 / 0.28);
 }
 
 @theme inline {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
 }
 
 @layer base {
   html { color-scheme: light; scroll-behavior: smooth; }
   body { @apply bg-cream font-sans text-ink antialiased; }
-  h1, h2, h3 { @apply font-display tracking-tight; text-wrap: balance; }
+  h1, h2, h3 { @apply font-display font-normal tracking-[-0.01em]; text-wrap: balance; }
   p { text-wrap: pretty; }
-  :focus-visible { outline: 3px solid var(--color-peacock); outline-offset: 2px; }
+  ::selection { @apply bg-marigold/40; }
+  :focus-visible { outline: 2px solid var(--color-peacock); outline-offset: 3px; }
 }
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .btn {
-    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-bold transition disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
   }
-  .btn-primary { @apply bg-rani text-white hover:bg-rani-dark; }
-  .btn-secondary { @apply border-2 border-ink/15 bg-paper text-ink hover:border-rani hover:text-rani; }
-  .btn-marigold { @apply bg-marigold text-night hover:bg-[#ffc43f]; }
+  .btn-primary { @apply bg-ink text-cream hover:bg-rani; }
+  .btn-secondary { @apply border border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-cream; }
+  .btn-marigold { @apply bg-cream text-ink hover:bg-marigold; }
   .btn-small { @apply min-h-10 px-5 py-2 text-sm; }
-  .card { @apply rounded-[2rem] bg-paper p-6 shadow-lift sm:p-8; }
-  .eyebrow { @apply text-sm font-bold uppercase tracking-[0.16em] text-rani; }
-  .title { @apply text-4xl font-extrabold leading-[1.05] sm:text-5xl; }
-  .field-label { @apply mb-1.5 block text-sm font-bold; }
+  .card { @apply rounded-xl border border-line bg-paper p-6 sm:p-8; }
+  .eyebrow {
+    @apply flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-muted;
+    @apply before:h-px before:w-8 before:bg-rani before:content-[''];
+  }
+  .title { @apply text-4xl leading-[1.05] sm:text-[3.4rem]; }
+  .field-label { @apply mb-1.5 block text-sm font-medium; }
   .input {
-    @apply w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-muted/55 focus:border-rani focus:outline-none;
+    @apply w-full rounded-lg border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-muted/55 focus:border-ink focus:outline-none;
   }
   .input[aria-invalid="true"] { @apply border-rani; }
-  .chip { @apply inline-flex items-center rounded-full bg-cream px-3 py-1 text-xs font-bold text-ink; }
+  .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium text-ink; }
 }

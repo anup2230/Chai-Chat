@@ -10,7 +10,7 @@ import { calendarUrl, getEvents } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Events",
-  description: "Monthly mixers, seasonal gatherings and a twice-yearly gala for Hindu and Indian singles.",
+  description: "Monthly mixers and seasonal gatherings for Hindu and Indian singles.",
 };
 
 export default async function EventsPage({ searchParams }: PageProps<"/events">) {
@@ -38,7 +38,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
         <p className="eyebrow">Events</p>
         <h1 className="title mt-3">Come for the chai. Stay for the chemistry.</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          A monthly mixer, a gathering every season and a gala twice a year. Tickets are handled by Luma.
+          A monthly mixer and a gathering every season. Tickets are handled by Luma.
         </p>
 
         {status === "live" && (
@@ -52,7 +52,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
                 ))}
               </nav>
               {places.length > 2 && (
-                <nav aria-label="Location" className="flex flex-wrap gap-1 rounded-3xl bg-paper p-1 shadow-lift">
+                <nav aria-label="Location" className="flex flex-wrap gap-1 rounded-2xl bg-paper p-1 shadow-lift">
                   {places.map(([key, label]) => (
                     <Link key={key} href={href(when, key)} aria-current={place === key ? "page" : undefined} className={tab}>
                       {label}
@@ -80,12 +80,12 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
         )}
 
         <section aria-labelledby="lineup" className="mt-12">
-          <h2 id="lineup" className="mb-6 text-3xl font-extrabold">The lineup</h2>
+          <h2 id="lineup" className="mb-6 text-3xl font-normal">The lineup</h2>
           <SeriesGrid eager={status !== "live"} />
         </section>
 
         <section aria-labelledby="calendar" className="mt-14">
-          <h2 id="calendar" className="mb-6 text-3xl font-extrabold">Event calendar</h2>
+          <h2 id="calendar" className="mb-6 text-3xl font-normal">Event calendar</h2>
           <LumaCalendar />
         </section>
 

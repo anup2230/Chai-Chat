@@ -12,9 +12,7 @@ test("a production site without credentials does not pretend to work", async ({ 
     "src",
     "https://luma.com/embed/calendar/cal-rB7kpEtCBIuoU1H/events",
   );
-  await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Mix & Mingle", "Soul Sangam", "Garland Gala"]);
-  await expect(page.getByText("$100", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Mix & Mingle", "Soul Sangam"]);
+  await expect(page.getByText("$25", { exact: true })).toBeVisible();
   await expect(page.getByText("Ages 21–35")).toBeVisible();
-  await page.goto("/membership");
-  await expect(page.getByText("Membership opens soon")).toBeVisible();
 });

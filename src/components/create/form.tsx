@@ -189,7 +189,7 @@ export default function BiodataForm({ turnstileSiteKey }: { turnstileSiteKey: st
           if (!sending) next();
         }}
       >
-        <h1 ref={heading} tabIndex={-1} className="text-3xl font-extrabold outline-none sm:text-4xl">{current.title}</h1>
+        <h1 ref={heading} tabIndex={-1} className="text-3xl font-normal outline-none sm:text-4xl">{current.title}</h1>
         <p className="mb-6 mt-2 text-muted">{current.intro}</p>
 
         <fieldset disabled={sending} className="min-w-0">
@@ -227,7 +227,7 @@ export default function BiodataForm({ turnstileSiteKey }: { turnstileSiteKey: st
           )}
         </fieldset>
 
-        {failure && <p role="alert" className="mt-5 rounded-2xl bg-blush p-4 font-bold text-rani-dark">{failure}</p>}
+        {failure && <p role="alert" className="mt-5 rounded-xl bg-blush p-4 font-bold text-rani-dark">{failure}</p>}
 
         <div className="mt-8 flex items-center justify-between gap-3">
           {step > 0 ? (

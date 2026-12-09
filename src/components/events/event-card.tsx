@@ -28,16 +28,16 @@ export function EventCard({
   const checkout = { "data-luma-action": "checkout", "data-luma-event-id": event.id };
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-[2rem] bg-paper shadow-lift">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper">
       <div className="relative aspect-[4/3] overflow-hidden bg-blush">
         {event.coverUrl ? (
           <img src={event.coverUrl} alt="" loading={loading} className="size-full object-cover" />
         ) : (
           <Image src={fallbackCover(event.id)} alt="" fill loading={loading} sizes="(min-width: 1024px) 360px, 100vw" className="object-cover" />
         )}
-        <div className="absolute left-3 top-3 rounded-2xl bg-paper px-3.5 py-2 text-center leading-none shadow-lift" aria-hidden="true">
+        <div className="absolute left-3 top-3 rounded-xl bg-paper px-3.5 py-2 text-center leading-none shadow-lift" aria-hidden="true">
           <span className="block text-[0.7rem] font-bold uppercase tracking-widest text-rani">{when.month}</span>
-          <span className="mt-1 block font-display text-2xl font-extrabold">{when.day}</span>
+          <span className="mt-1 block font-display text-2xl font-normal">{when.day}</span>
         </div>
         {event.membersOnly && (
           <span className="absolute right-3 top-3 rounded-full bg-marigold px-3 py-1.5 text-xs font-bold text-night">Members only</span>
@@ -51,7 +51,7 @@ export function EventCard({
           {event.requiresApproval && !past && <span className="chip">Host approval</span>}
           {full && !past && <span className="chip !text-rani">Full</span>}
         </div>
-        <h3 className="text-2xl font-extrabold leading-tight">{event.name}</h3>
+        <h3 className="text-2xl font-normal leading-tight">{event.name}</h3>
         <p className="text-sm text-muted">
           <time dateTime={event.startAt}>{when.date}</time>
           <br />

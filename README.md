@@ -58,9 +58,7 @@ The model is `claude-opus-5-5`, set in `src/lib/biodata/prose.ts`.
 The API needs **Luma Plus**.
 
 1. Create a key at `luma.com/calendar/manage/api-keys` and set `LUMA_API_KEY`.
-2. Optionally set `LUMA_CALENDAR_URL` and `LUMA_MEMBERSHIP_URL`.
-3. For membership: on a team calendar, add a **one-time $29** membership tier. The
-   price shown on the site is in `src/lib/site.ts`; keep the two the same.
+2. Optionally set `LUMA_CALENDAR_URL`.
 
 The recurring lineup (name, price, schedule, ages) is in `src/lib/events/series.ts` and
 shows even without Luma. If a Mix & Mingle moves off the first Friday, add it to
@@ -72,10 +70,6 @@ When you create an event:
 
 - Keep its visibility **public**, or it won't appear on the site.
 - Add a tag or title such as `Ages 26-34` to show the age range.
-- For members-only events, restrict the **ticket** to members in Luma and add the tag
-  `Members` so the site shows the badge. The tag alone restricts nothing.
-- "Invited first" is manual: send members their invites before everyone else.
-- Refunds are manual: refund the fee to any member with no invite after 90 days.
 
 ### 4. Before launch
 
@@ -135,7 +129,7 @@ The first browser test run needs `pnpm exec playwright install chromium`.
 
 | Path | Contents |
 | --- | --- |
-| `src/lib/site.ts` | Name, tagline, membership price |
+| `src/lib/site.ts` | Name, tagline, Luma calendar |
 | `src/lib/profile/fields.ts` | Form questions (drives the form and validation) |
 | `src/lib/biodata/` | AI writing, document layout, Google Drive, Luma contacts |
 | `src/lib/events/` | Recurring lineup and Luma event listing |

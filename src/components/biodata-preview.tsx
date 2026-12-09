@@ -13,7 +13,7 @@ const FACTS = [
 export function BiodataPreview() {
   return (
     <figure className="mx-auto w-full max-w-md">
-      <div className="card rotate-1 !rounded-2xl !p-8">
+      <div className="card !p-8 shadow-lift sm:!p-10">
         <p className="text-center text-rani" lang="sa">॥ श्री गणेशाय नमः ॥</p>
         <Image
           src="/photos/marigold.jpg"
@@ -22,14 +22,14 @@ export function BiodataPreview() {
           height={112}
           className="mx-auto mt-4 size-28 rounded-full object-cover"
         />
-        <p className="mt-3 text-center font-display text-3xl font-extrabold text-rani">Ananya Sharma</p>
+        <p className="mt-4 text-center font-display text-4xl">Ananya Sharma</p>
         <p className="text-center text-sm text-muted">Data scientist · Austin</p>
-        <p className="mt-5 border-b-2 border-blush pb-1 text-sm font-bold text-rani">About me</p>
+        <p className="mt-6 border-b border-line pb-1 text-xs font-medium uppercase tracking-[0.18em] text-rani">About me</p>
         <p className="mt-2 text-sm leading-relaxed">
           I&rsquo;m happiest on a long trail or in a noisy kitchen. I work with data by day, learn Kathak on weekends,
           and call home more than I admit.
         </p>
-        <p className="mt-4 border-b-2 border-blush pb-1 text-sm font-bold text-rani">Looking for</p>
+        <p className="mt-5 border-b border-line pb-1 text-xs font-medium uppercase tracking-[0.18em] text-rani">Looking for</p>
         <p className="mt-2 text-sm leading-relaxed">Someone kind and curious who treats a marriage as a team.</p>
         <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-sm">
           {FACTS.map(([label, value]) => (

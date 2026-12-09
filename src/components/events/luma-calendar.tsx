@@ -8,7 +8,7 @@ export function LumaCalendar() {
       title="ChaiChat event calendar on Luma"
       loading="lazy"
       allowFullScreen
-      className="h-[450px] w-full rounded-3xl border border-line bg-paper sm:h-[600px]"
+      className="h-[450px] w-full rounded-2xl border border-line bg-paper sm:h-[600px]"
     />
   );
 }

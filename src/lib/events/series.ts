@@ -29,14 +29,6 @@ export const SERIES: readonly Series[] = [
     blurb: "Our gathering for every season.",
     photo: "/photos/diya.jpg",
   },
-  {
-    name: "Garland Gala",
-    price: 100,
-    schedule: "Twice a year: June and December",
-    ages: null,
-    blurb: "Our signature gala.",
-    photo: "/photos/marigold.jpg",
-  },
 ];
 
 /** Mix & Mingle dates that have their own Luma registration page, keyed by date. */
@@ -86,7 +78,7 @@ export function formatDay(date: Date): string {
   }).format(date);
 }
 
-/** "Mix & Mingle $10, Soul Sangam $25 and Garland Gala $100" */
+/** "Mix & Mingle $10 and Soul Sangam $25" */
 export function priceList(): string {
   const items = SERIES.map((s) => `${s.name} $${s.price}`);
   return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;

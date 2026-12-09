@@ -76,6 +76,4 @@ test("live events show Luma checkout without private details", async ({ page }) 
   await expect(dated.getByRole("heading", { level: 3 })).toHaveText(["Chai night"]);
   await page.getByRole("link", { name: "past", exact: true }).click();
   await expect(dated.getByRole("heading", { level: 3 })).toHaveText(["Past mixer"]);
-  await page.goto("/membership");
-  await expect(page.getByRole("link", { name: "Become a member" })).toHaveAttribute("href", "https://luma.com/fake-membership");
 });

@@ -35,11 +35,11 @@ export function PhotoInput({ photo, onChange }: { photo: Blob | null; onChange: 
   }, [photo]);
 
   return (
-    <div className="mb-6 flex items-center gap-5 rounded-3xl border-2 border-dashed border-line p-4">
+    <div className="mb-6 flex items-center gap-5 rounded-2xl border-2 border-dashed border-line p-4">
       {photo ? (
-        <img ref={preview} alt="Your chosen photo" className="h-28 w-24 rounded-2xl object-cover" />
+        <img ref={preview} alt="Your chosen photo" className="h-28 w-24 rounded-xl object-cover" />
       ) : (
-        <div className="grid h-28 w-24 shrink-0 place-items-center rounded-2xl bg-blush text-3xl" aria-hidden="true">📷</div>
+        <div className="grid h-28 w-24 shrink-0 place-items-center rounded-xl bg-blush text-3xl" aria-hidden="true">📷</div>
       )}
       <div>
         <label className="btn btn-secondary btn-small focus-within:outline-3 focus-within:outline-peacock">
