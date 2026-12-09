@@ -1,60 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #fff7ef;
-  --color-paper: #ffffff;
-  --color-blush: #ffe2d8;
-  --color-mint: #d8f1e5;
-  --color-lilac: #ede4fb;
-  --color-butter: #fff0c4;
-  --color-line: #f1ddd0;
-  --color-ink: #3a2230;
-  --color-muted: #7b6570;
-  --color-rani: #e8604c;
-  --color-rani-dark: #c44a36;
-  --color-marigold: #ffd36e;
-  --color-night: #3a2230;
-  --color-peacock: #2f8f83;
-  --shadow-lift: 0 2px 0 rgb(58 34 48 / 0.05), 0 18px 36px -22px rgb(58 34 48 / 0.35);
+  --color-cream: #f7f2eb;
+  --color-paper: #fffdf9;
+  --color-blush: #efe5d9;
+  --color-line: #e3d8ca;
+  --color-ink: #1f1a17;
+  --color-muted: #6e645b;
+  --color-rani: #a4471f;
+  --color-rani-dark: #7f3416;
+  --color-marigold: #d9a441;
+  --color-night: #221812;
+  --color-peacock: #2f5d50;
+  --shadow-lift: 0 1px 2px rgb(34 24 18 / 0.04), 0 16px 40px -24px rgb(34 24 18 / 0.28);
 }
 
 @theme inline {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
 }
 
 @layer base {
   html { color-scheme: light; scroll-behavior: smooth; }
   body { @apply bg-cream font-sans text-ink antialiased; }
-  h1, h2, h3 { @apply font-display font-bold tracking-tight; text-wrap: balance; }
+  h1, h2, h3 { @apply font-display font-normal tracking-[-0.01em]; text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { @apply bg-marigold; }
-  :focus-visible { outline: 3px solid var(--color-peacock); outline-offset: 2px; }
+  ::selection { @apply bg-marigold/40; }
+  :focus-visible { outline: 2px solid var(--color-peacock); outline-offset: 3px; }
 }
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .btn {
-    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-extrabold transition active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
   }
-  .btn-primary { @apply bg-rani text-white shadow-[0_4px_0_var(--color-rani-dark)] hover:-translate-y-0.5 active:shadow-[0_1px_0_var(--color-rani-dark)]; }
-  .btn-secondary { @apply border-2 border-ink/15 bg-paper text-ink hover:border-rani hover:text-rani-dark; }
-  .btn-marigold { @apply bg-marigold text-ink shadow-[0_4px_0_#e0ad3e] hover:-translate-y-0.5 active:shadow-[0_1px_0_#e0ad3e]; }
+  .btn-primary { @apply bg-ink text-cream hover:bg-rani; }
+  .btn-secondary { @apply border border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-cream; }
+  .btn-marigold { @apply bg-cream text-ink hover:bg-marigold; }
   .btn-small { @apply min-h-10 px-5 py-2 text-sm; }
-  .card { @apply rounded-3xl bg-paper p-6 shadow-lift sm:p-8; }
-  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-blush px-3.5 py-1 text-sm font-extrabold text-rani-dark; }
-  .title { @apply text-4xl leading-[1.05] sm:text-5xl; }
-  .field-label { @apply mb-1.5 block text-sm font-bold; }
+  .card { @apply rounded-xl border border-line bg-paper p-6 sm:p-8; }
+  .eyebrow {
+    @apply flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-muted;
+    @apply before:h-px before:w-8 before:bg-rani before:content-[''];
+  }
+  .title { @apply text-4xl leading-[1.05] sm:text-[3.4rem]; }
+  .field-label { @apply mb-1.5 block text-sm font-medium; }
   .input {
-    @apply w-full rounded-2xl border-2 border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-muted/55 focus:border-rani focus:outline-none;
+    @apply w-full rounded-lg border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-muted/55 focus:border-ink focus:outline-none;
   }
   .input[aria-invalid="true"] { @apply border-rani; }
-  .chip { @apply inline-flex items-center rounded-full bg-cream px-3 py-1 text-xs font-bold text-ink; }
-  /* A hand-drawn wavy underline. */
-  .squiggle {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%23ffd36e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left bottom / 40px 10px;
-    padding-bottom: 0.12em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
+  .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium text-ink; }
 }

@@ -80,12 +80,12 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
         )}
 
         <section aria-labelledby="lineup" className="mt-12">
-          <h2 id="lineup" className="mb-6 text-3xl">The lineup</h2>
+          <h2 id="lineup" className="mb-6 text-3xl font-normal">The lineup</h2>
           <SeriesGrid eager={status !== "live"} />
         </section>
 
         <section aria-labelledby="calendar" className="mt-14">
-          <h2 id="calendar" className="mb-6 text-3xl">Event calendar</h2>
+          <h2 id="calendar" className="mb-6 text-3xl font-normal">Event calendar</h2>
           <LumaCalendar />
         </section>
 

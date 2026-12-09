@@ -16,7 +16,7 @@ export function ProsePage({
         <p className="mt-4 text-lg text-muted">{intro}</p>
         {sections.map(([heading, body]) => (
           <section key={heading} className="mt-9">
-            <h2 className="text-2xl">{heading}</h2>
+            <h2 className="text-2xl font-normal">{heading}</h2>
             <div className="mt-2 space-y-3 leading-relaxed text-muted">{body}</div>
           </section>
         ))}
