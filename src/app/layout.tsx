@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Baloo_2, Nunito } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const body = Inter({ variable: "--font-body", subsets: ["latin"] });
-const heading = Instrument_Serif({ variable: "--font-heading", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+const body = Nunito({ variable: "--font-body", subsets: ["latin"] });
+const heading = Baloo_2({ variable: "--font-heading", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: `${site.name} · Biodata and events for Hindu and Indian singles`, template: `%s · ${site.name}` },
