@@ -51,3 +51,29 @@
   .input[aria-invalid="true"] { @apply border-rani; }
   .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium text-ink; }
 }
+
+/* Falling petals (see components/petals.tsx). Each column spans the section's
+   height; the inner element slides down its own height, so the petal at its
+   top travels from above the section to below it. */
+.petal-column { position: absolute; top: 0; bottom: 0; width: var(--petal-size); }
+.petal-fall {
+  display: block;
+  height: 100%;
+  animation: petal-fall var(--petal-fall) linear var(--petal-delay) infinite;
+}
+.petal {
+  width: var(--petal-size);
+  opacity: 0.85;
+  animation: petal-sway var(--petal-sway) ease-in-out var(--petal-delay) infinite alternate;
+}
+@keyframes petal-fall {
+  from { transform: translateY(-6%); }
+  to { transform: translateY(104%); }
+}
+@keyframes petal-sway {
+  from { transform: translateX(-22px) rotate(-35deg) rotateY(0deg); }
+  to { transform: translateX(22px) rotate(45deg) rotateY(70deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petals { display: none; }
+}

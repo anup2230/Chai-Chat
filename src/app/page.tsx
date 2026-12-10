@@ -8,6 +8,7 @@ import { SeriesGrid } from "@/components/events/series-grid";
 import { FaqList } from "@/components/faq-list";
 import { CoupleChai } from "@/components/motifs";
 import { Page } from "@/components/page";
+import { FallingPetals } from "@/components/petals";
 import { getEvents } from "@/lib/events";
 import { FAQ } from "@/lib/faq";
 import { site } from "@/lib/site";
@@ -32,31 +33,34 @@ export default async function Home() {
 
   return (
     <Page>
-      <section className="shell grid items-center gap-12 pb-16 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24 lg:pt-16">
-        <div>
-          <p className="eyebrow">For Hindu and Indian singles, 20s to 40s</p>
-          <h1 className="mt-6 text-[2.9rem] leading-[1.02] sm:text-7xl">
-            Fill out your details, <em className="text-rani">we&rsquo;ll create your biodata,</em> and invite you to
-            events.
-          </h1>
-          <p className="mt-7 max-w-md text-lg leading-relaxed text-muted">
-            Less swiping, more chai. A biodata you&rsquo;ll actually want to send home, and real rooms to meet people in.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link href="/create" className="btn btn-primary">Create my biodata</Link>
-            <Link href="/events" className="btn btn-secondary">See events</Link>
+      <div className="relative isolate overflow-hidden">
+        <FallingPetals />
+        <section className="shell grid items-center gap-12 pb-16 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24 lg:pt-16">
+          <div>
+            <p className="eyebrow">For Hindu and Indian singles, 20s to 40s</p>
+            <h1 className="mt-6 text-[2.9rem] leading-[1.02] sm:text-7xl">
+              Fill out your details, <em className="text-rani">we&rsquo;ll create your biodata,</em> and invite you to
+              events.
+            </h1>
+            <p className="mt-7 max-w-md text-lg leading-relaxed text-muted">
+              Less swiping, more chai. A biodata you&rsquo;ll actually want to send home, and real rooms to meet people in.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/create" className="btn btn-primary">Create my biodata</Link>
+              <Link href="/events" className="btn btn-secondary">See events</Link>
+            </div>
+            <p className="mt-5 text-sm text-muted">Free, and no password needed.</p>
           </div>
-          <p className="mt-5 text-sm text-muted">Free, and no password needed.</p>
-        </div>
-        <div className="relative mx-auto w-full max-w-md">
-          <div className="aspect-[4/5] overflow-hidden rounded-b-2xl rounded-t-full border border-line bg-blush/70">
-            <CoupleChai className="mx-auto mt-[12%] w-[96%] text-ink [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="aspect-[4/5] overflow-hidden rounded-b-2xl rounded-t-full border border-line bg-blush/70">
+              <CoupleChai className="mx-auto mt-[12%] w-[96%] text-ink [mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
+            </div>
+            <p className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-paper px-4 py-1.5 font-display text-lg italic">
+              Two cups, one conversation.
+            </p>
           </div>
-          <p className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-paper px-4 py-1.5 font-display text-lg italic">
-            Two cups, one conversation.
-          </p>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section id="how" className="scroll-mt-20 border-y border-line bg-paper py-20 lg:py-28">
         <div className="shell">
@@ -144,7 +148,8 @@ export default async function Home() {
       </section>
 
       <section className="relative isolate overflow-hidden bg-night py-28 text-center text-cream">
-        <Image src="/photos/lights.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25" />
+        <Image src="/photos/lights.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+        <FallingPetals count={9} />
         <div className="shell">
           <h2 className="title mx-auto max-w-2xl sm:!text-6xl">Your next chai could be <em>the one.</em></h2>
           <p className="mt-5 text-lg text-cream/75">{site.tagline}</p>
